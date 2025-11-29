@@ -1,0 +1,53 @@
+main.jsx 
+
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { BrowserRouter } from "react-router-dom";
+import App from './App'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+)
+
+
+app.jsx
+
+import { Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import About from "./pages/About";
+
+function App() {
+  return (
+    <div>
+      <nav style={{ display: "flex", gap: "20px", marginBottom: "20px" }}>
+        <Link to="/">Home</Link>
+        <Link to="/about">About</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+    </div>
+  );
+}
+
+export default App;
+
+
+home.jsx
+
+function Home() {
+  return (
+    <div>
+      <h1>Home Page</h1>
+      <p>This is Home Page content.</p>
+    </div>
+  );
+}
+
+export default Home;
+
+
